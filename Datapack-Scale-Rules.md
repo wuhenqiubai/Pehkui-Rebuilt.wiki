@@ -101,7 +101,7 @@ verbatim. The ready-to-use examples are further down.
 | `modifiers`              | no       | Map of `pehkui:<scale_type>` to an array of [registered modifier ids](#modifiers).        |
 | `scale_type` + `value`   | *alt*    | Legacy single-scale form: `"scale_type": "pehkui:width", "value": 0.5`.                   |
 | `priority`               | no       | Ordering when several rules match; see [Stacking](#multiple-rules-stack). Default `0`.    |
-| `fabric:load_conditions` | no       | Fabric resource conditions; the rule is skipped if not met.                               |
+| `fabric:load_conditions` | no | Fabric resource conditions (full on Fabric; mods-only subset on NeoForge). |
 
 \* At least one scale or modifier has to **survive parsing** — this is checked on the parsed result, not on
 whether the fields are present, so an empty `"scales": {}` counts as none. A rule that yields neither is
@@ -252,46 +252,42 @@ Players in creative mode:
 > `distance`, `location`) run for every candidate entity and can hurt server performance if many
 > rules are defined.
 
-### `fabric:load_conditions`
+### Load conditions (both loaders)
 
-Fabric resource conditions gate whether a rule is loaded. Common ones:
+A rule can be gated on environment state, and **both loaders are supported**. There is no neutral key to invent: each side reads its native condition system.
 
-| Condition                   | Meaning                                           |
-|-----------------------------|---------------------------------------------------|
-| `fabric:all_mods_loaded`    | True if **all** listed mods are installed.        |
-| `fabric:any_mods_loaded`    | True if **at least one** listed mod is installed. |
-| `fabric:tags_populated`     | True if the given tags are non-empty.             |
-| `fabric:features_enabled`   | True if the given features are enabled.           |
-| `fabric:registry_contains`  | True if the given registry entries exist.         |
+| Loader | Key | Coverage |
+| --- | --- | --- |
+| Fabric | `fabric:load_conditions` | Full Fabric resource conditions |
+| NeoForge | `neoforge:conditions` | Full NeoForge `ICondition` support |
+| NeoForge | `fabric:load_conditions` | Compatibility shim: only `all_mods_loaded` / `any_mods_loaded` |
+
+"Supported on both loaders" means the **feature** works everywhere, not that one key works everywhere: a key the running loader does not read is **silently ignored**, so a rule you intended to gate will load unconditionally. If a pack shared between both sides must be gated, include both keys:
 
 ```json
 {
   "conditions": { "entity_type": ["minecraft:zombie"] },
   "scales": { "pehkui:width": 0.5 },
   "fabric:load_conditions": [
-    { 
-		"condition": "fabric:any_mods_loaded", 
-		"values": ["some_mob_mod", "another_mod"]
-	}
+    { "condition": "fabric:any_mods_loaded", "values": ["some_mob_mod", "another_mod"] }
+  ],
+  "neoforge:conditions": [
+    { "type": "neoforge:any_mods_loaded", "mods": ["some_mob_mod", "another_mod"] }
   ]
 }
 ```
 
-### `neoforge:conditions`
+Fabric conditions commonly used:
 
-The pack ships for both loaders, and each reads a **different key**:
+| Condition | Meaning |
+| --- | --- |
+| `fabric:all_mods_loaded` | True if **all** listed mods are installed |
+| `fabric:any_mods_loaded` | True if **at least one** listed mod is installed |
+| `fabric:tags_populated` | True if the given tags are non-empty |
+| `fabric:features_enabled` | True if the given features are enabled |
+| `fabric:registry_contains` | True if the given registry entries exist |
 
-| Loader   | Key read                       |
-|----------|--------------------------------|
-| Fabric   | `fabric:load_conditions`       |
-| NeoForge | `neoforge:conditions` **and** `fabric:load_conditions` |
-
-A rule carrying only the key the running loader does not read has it **silently ignored** — a rule you
-intended to be conditional will load unconditionally.
-
-> **On NeoForge, `fabric:load_conditions` only honours `all_mods_loaded` and `any_mods_loaded`.** The
-> other three (`tags_populated`, `features_enabled`, `registry_contains`) are skipped there — they do
-> not block the rule. Use `neoforge:conditions` if you need equivalent gating on that side.
+> On NeoForge the `fabric:load_conditions` shim honours only `all_mods_loaded` and `any_mods_loaded`. The other three are skipped there and do **not** block the rule — use `neoforge:conditions` if that gating matters.
 
 ## Scale Types
 
