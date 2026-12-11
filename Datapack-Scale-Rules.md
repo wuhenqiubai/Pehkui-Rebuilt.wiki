@@ -11,6 +11,7 @@
 > | 26.1 - 26.1.2 | 101.1 |
 > | 26.2 | 107.1 |
 > | 26.3 | 121.0 |
+> | 26.4     | 129.0      |
 
 Pehkui Rebuilt lets **datapacks** define scale rules: entities matching a set of conditions get their scale types set to configured values automatically. This is useful for servers and modpacks that want to resize certain mobs without writing code.
 
@@ -182,39 +183,38 @@ quietly change nothing there and leave the client showing a different size from 
 
 ## Conditions
 
-`conditions` is a Minecraft **EntityPredicate** (the same object used by advancements). It accepts a number of sub-predicates keyed by name:
+`conditions` is a Minecraft **EntityPredicate** (the same object used by advancements). Its shape depends on the Minecraft version: Mojang restructured it in **26.2**.
 
-| Key                                  | Value                                                    | Matches                                                                                     |
-|--------------------------------------|----------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| `entity_type`                        | id, `#tag`, or array                                     | A specific type (`"minecraft:zombie"`), a type tag (`"#minecraft:skeletons"`), or one of a list. |
-| `team`                               | string                                                   | Entities on a scoreboard team.                                                              |
-| `entity_tags`                        | `{ "any_of": [...], "all_of": [...], "none_of": [...] }` | The entity's own `/tag` labels — **plain strings, no `#`**. These are per-entity labels set with `/tag`, *not* entity type tags. |
-| `location`                           | object                                                   | Where the entity is (biome, dimension, light, structure, …).                                |
-| `stepping_on` / `movement_affected_by` | object                                                 | The block being stepped on / the block influencing movement.                                |
-| `distance`                           | object                                                   | Distance to the player.                                                                     |
-| `movement`                           | object                                                   | Relative movement speed.                                                                    |
-| `effects`                            | object                                                   | Status effects.                                                                             |
-| `nbt`                                | object                                                   | Entity NBT.                                                                                 |
-| `flags`                              | object                                                   | `on_fire` / `sneaking` / `sprinting` / `swimming` / `baby`.                                 |
-| `equipment` / `slots`                | object                                                   | Equipment as a set / by individual slot.                                                    |
-| `components` / `predicates`          | object                                                   | Exact / partial **item data components** (not datapack predicates).                          |
-| `periodic_tick`                      | integer                                                  | Entities whose tick count is a multiple of this.                                            |
-| `vehicle` / `passenger` / `targeted_entity` | object                                            | The entity being ridden / a passenger / the mob's current attack target.                     |
-| `type_specific/<kind>`               | object                                                   | Per-kind sub-predicate. `<kind>` is one of `player`, `lightning`, `fishing_hook`, `cube_mob`, `raider`, `sheep`. |
+### 1.21.1 - 26.1.x (record form)
 
-**Player-only conditions live under `type_specific/player`**, not at the top level:
+A fixed set of optional fields. **The entity type field is `type`** on every one of these versions:
 
-```json
-{ "conditions": {
-    "type_specific/player": {
-      "gamemode": ["survival", "adventure"],
-      "level": { "min": 5 }
-    }
-} }
-```
+| Key | Matches |
+| --- | --- |
+| `type` | entity type id, `#tag`, or list |
+| `team` | scoreboard team |
+| `location` / `stepping_on` / `movement_affected_by` | block / location predicates |
+| `distance` / `movement` | distance to player / relative movement |
+| `effects`, `nbt`, `flags`, `equipment`, `slots`, `periodic_tick`, `vehicle`, `passenger`, `targeted_entity` | same meaning as the vanilla predicate |
+| `type_specific/<kind>` | `player`, `lightning`, `fishing_hook`, `cube_mob`, `raider`, `sheep` |
 
-`gamemode` takes a mode name or an array of them; `level` takes an integer or `{ "min": …, "max": … }`;
-`stats` matches **statistics** (by stat type such as `minecraft:custom`) — there is no scoreboard-score predicate.
+`entity_tags`, `components` and `predicates` do **not** exist on these versions.
+
+### 26.2+ (dispatched map form)
+
+`EntityPredicate` became a map keyed by the `entity_sub_predicate_type` registry ids, so the keys are the sub-predicate ids themselves:
+
+| Key | Matches |
+| --- | --- |
+| `entity_type` | entity type id, `#tag`, or list - **renamed from `type`** |
+| `location`, `stepping_on`, `movement_affected_by`, `distance`, `movement`, `effects`, `nbt`, `flags`, `equipment`, `slots`, `periodic_tick`, `vehicle`, `passenger`, `targeted_entity`, `team` | same meaning |
+| `entity_tags` | per-entity `/tag` labels (`any_of` / `all_of` / `none_of`, plain strings) |
+| `components` / `predicates` | exact / partial item data components |
+| `type_specific/<kind>` | `player`, `lightning`, `fishing_hook`, `cube_mob`, `raider`, `sheep` |
+
+Keys may be written with or without the `minecraft:` namespace (`entity_type` and `minecraft:entity_type` are the same).
+
+**Common trap:** writing `entity_type` on 1.21.x or 26.1 does not raise an error - Minecraft ignores the unknown field, so the rule silently matches **every** entity. Check the key against your Minecraft version.
 
 ### Examples
 
