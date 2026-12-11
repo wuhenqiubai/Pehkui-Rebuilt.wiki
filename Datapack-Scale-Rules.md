@@ -57,6 +57,16 @@ The **namespace** is the name of the sub-folder under `data/`. It must be a vali
 
 After creating or editing a rule file, run **`/reload`** in-game (requires operator permission). Rules are only applied on the server and take effect after the reload.
 
+## Version differences
+
+The rule format is the same on every branch that ships the feature (mod 3.8.5+), with three caveats:
+
+- **The entity type key follows Minecraft, not Pehkui.** The `conditions` object is decoded by Minecraft's own `EntityPredicate`: on **1.21 / 1.21.1** the field is `type`, and from **1.21.11** on it is `entity_type`. Using the wrong key means the rule never matches.
+- **Operations, modifiers, easing, delay and persist** exist on the multi-platform branches (1.21.1, 1.21.11, 26.x). The single-loader `fabric/1.21.4` and `neoforge/1.21.4` builds ship an earlier, smaller parser that only understands `scales` with plain numbers (or `scale_type` + `value`), `conditions`, `priority`, `name` and `description`.
+- Everything else (priority ordering, datapack load conditions, the configurable max scale) behaves the same everywhere.
+
+Code-wise the multi-platform branches share one implementation; the only per-version edits are Minecraft package renames.
+
 ## Rule Format
 
 This block is a **schema illustration** — the `//` annotations are not valid JSON, so don't copy it
