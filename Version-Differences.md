@@ -24,11 +24,11 @@ LTS = long-term support, fixes and ports still land here. EOL = kept for downloa
 | Branch | Minecraft | Mod version | Loaders | Fabric API | NeoForge | Datapack rules |
 | --- | --- | --- | --- | --- | --- | --- |
 | `1.21.1` | 1.21.1 | 3.9.2 | Fabric + NeoForge | 0.116.15+1.21.1 | 21.1.248 | yes |
-| `1.21.11` | 1.21.11 | 3.9.0 | Fabric + NeoForge | 0.141.4+1.21.11 | 21.11.45 | yes |
-| `26.1.2` | 26.1.2 | 3.9.0 | Fabric + NeoForge | 0.155.3+26.1.2 | 26.1.2.124 | yes |
-| `26.2` | 26.2 | 3.9.0 | Fabric + NeoForge | 0.161.0+26.2 | 26.2.0.93 | yes |
-| `26.3` | 26.3 | 3.9.0 | Fabric + NeoForge | 0.165.0+26.3 | 26.3.0.99 | yes |
-| `26.4` | 26.4 | 3.9.2 | Fabric + NeoForge | 0.169.3+26.4 | 26.4.0.4-beta | yes |
+| `1.21.11` | 1.21.11 | 3.9.1 | Fabric + NeoForge | 0.141.4+1.21.11 | 21.11.45 | yes |
+| `26.1.2` | 26.1.2 | 3.9.1 | Fabric + NeoForge | 0.155.3+26.1.2 | 26.1.2.124 | yes |
+| `26.2` | 26.2 | 3.9.1 | Fabric + NeoForge | 0.161.0+26.2 | 26.2.0.93 | yes |
+| `26.3` | 26.3 | 3.9.1 | Fabric + NeoForge | 0.165.0+26.3 | 26.3.0.99 | yes |
+| `26.4` | 26.4 | 3.9.3 | Fabric + NeoForge | 0.169.3+26.4 | 26.4.0.4-beta | yes |
 | `fabric/1.21.4` | 1.21.4 | 3.8.5 | Fabric only | 0.119.4+1.21.4 | - | yes |
 | `neoforge/1.21.4` | 1.21.4 | 3.8.5 | NeoForge only | - | 21.4.157 | yes |
 | `fabric/1.21.5` | 1.21.5 | 3.8.4 | Fabric only | 0.128.2+1.21.5 | - | no |

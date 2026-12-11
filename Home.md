@@ -24,11 +24,11 @@ The public API (`virtuoel.pehkui.api`) stays compatible with upstream, and the m
 
 | Minecraft | Branch | Loaders | Mod version |
 | --- | --- | --- | --- |
-| 26.4 | `26.4` | Fabric + NeoForge | 3.9.2 |
-| 26.3 | `26.3` | Fabric + NeoForge | 3.9.0 |
-| 26.2 | `26.2` | Fabric + NeoForge | 3.9.0 |
-| 26.1.2 | `26.1.2` | Fabric + NeoForge | 3.9.0 |
-| 1.21.11 | `1.21.11` | Fabric + NeoForge | 3.9.0 |
+| 26.4 | `26.4` | Fabric + NeoForge | 3.9.3 |
+| 26.3 | `26.3` | Fabric + NeoForge | 3.9.1 |
+| 26.2 | `26.2` | Fabric + NeoForge | 3.9.1 |
+| 26.1.2 | `26.1.2` | Fabric + NeoForge | 3.9.1 |
+| 1.21.11 | `1.21.11` | Fabric + NeoForge | 3.9.1 |
 | 1.21.1 | `1.21.1` | Fabric + NeoForge | 3.9.2 |
 | 1.21.10 / 1.21.4 | `fabric/*`, `neoforge/*` | one loader per branch | 3.8.4 / 3.8.5 |
 
