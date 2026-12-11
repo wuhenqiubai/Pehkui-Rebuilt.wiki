@@ -4,6 +4,15 @@ Pehkui Rebuilt is an independent rebuild of **Pehkui**, the library mod that let
 
 The public API (`virtuoel.pehkui.api`) stays compatible with upstream, and the mod still declares itself as a `pehkui` provider, so mods and datapacks written for Pehkui keep working.
 
+## Version support status
+
+| MC version range | Status |
+| --- | --- |
+| 1.21 / 1.21.1 | LTS |
+| 1.21.2 - 1.21.10 | EOL |
+| 1.21.11 - 26.3 | LTS |
+| 26.4 | Beta |
+
 ## Wiki pages
 
 | Page | Contents |

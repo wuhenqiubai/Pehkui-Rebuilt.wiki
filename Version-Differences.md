@@ -2,7 +2,21 @@
 
 Every supported Minecraft version lives on its own git branch. This page records what actually differs between them, so addon and datapack authors do not have to diff the source.
 
-All numbers below were read from the branches themselves (`gradle.properties`, `git ls-tree`) and from each version's `version.json` (the same file the game uses), then cross-checked against [Minecraft Wiki - Pack format](https://minecraft.wiki/w/Pack_format).
+All numbers below were read from the branches themselves (`gradle.properties`, `git ls-tree`) and from each version's `version.json` (the same file the game uses), then cross-checked against [Minecraft Wiki - Pack format](https://minecraft.wiki/w/Pack_format). 26.4 was additionally checked against the decompiled 26.4 sources.
+
+<details open>
+<summary><b>Version support status</b></summary>
+
+| MC version range | Status |
+| --- | --- |
+| 1.21 / 1.21.1 | LTS |
+| 1.21.2 - 1.21.10 | EOL |
+| 1.21.11 - 26.3 | LTS |
+| 26.4 | Beta |
+
+LTS = long-term support, fixes and ports still land here. EOL = kept for download only, no new work. Beta = actively porting, APIs and behaviour may still change.
+
+</details>
 
 <details open>
 <summary><b>Branch matrix</b></summary>
@@ -14,8 +28,8 @@ All numbers below were read from the branches themselves (`gradle.properties`, `
 | `26.1.2` | 26.1.2 | 3.9.0 | Fabric + NeoForge | 0.155.3+26.1.2 | 26.1.2.124 | yes |
 | `26.2` | 26.2 | 3.9.0 | Fabric + NeoForge | 0.161.0+26.2 | 26.2.0.93 | yes |
 | `26.3` | 26.3 | 3.9.0 | Fabric + NeoForge | 0.165.0+26.3 | 26.3.0.99 | yes |
-| `26.4` | 26.4 | 3.9.2 | Fabric + NeoForge | 0.169.3+26.4 | 26.4.0.4-beta | yes (provisional) |
-| `future/26.4.x` | 26.4.1 | 3.9.1 | Fabric + NeoForge | 0.169.3+26.4.1 | 26.4.0.0-beta | yes (provisional) |
+| `26.4` | 26.4 | 3.9.2 | Fabric + NeoForge | 0.169.3+26.4 | 26.4.0.4-beta | yes |
+| `future/26.4.x` | 26.4.1 | 3.9.1 | Fabric + NeoForge | 0.169.3+26.4.1 | 26.4.0.0-beta | yes |
 | `fabric/1.21.4` | 1.21.4 | 3.8.5 | Fabric only | 0.119.4+1.21.4 | - | yes |
 | `neoforge/1.21.4` | 1.21.4 | 3.8.5 | NeoForge only | - | 21.4.157 | yes |
 | `fabric/1.21.5` | 1.21.5 | 3.8.4 | Fabric only | 0.128.2+1.21.5 | - | no |
@@ -27,7 +41,7 @@ All numbers below were read from the branches themselves (`gradle.properties`, `
 | `neoforge/1.21.9` | 1.21.9 | 3.8.4 | NeoForge only | - | 21.9.16-beta | no |
 | `neoforge/1.21.10` | 1.21.10 | 3.8.4 | NeoForge only | - | 21.10.64 | no |
 
-Rows marked *provisional* come from the branch files but have not been re-verified in game (26.4 sources not generated yet).
+26.4 rows are verified against the branch files, `version.json` and the decompiled 26.4 sources; they have not been run in game yet.
 
 </details>
 
@@ -48,7 +62,7 @@ Read from `version.json` inside each version's client jar. Since 1.21.9 the form
 | 26.1 - 26.1.2 | 101.1 | 84.0 | `min_format` / `max_format` |
 | 26.2 | 107.1 | 88.0 | `min_format` / `max_format` |
 | 26.3 | 121.0 | 97.1 | `min_format` / `max_format` |
-| 26.4 (provisional) | 129.0 | 104.0 | `min_format` / `max_format` |
+| 26.4 | 129.0 | 104.0 | `min_format` / `max_format` |
 
 A data pack that still uses a bare `pack_format` above 81 is rejected on 1.21.9 and newer; use the range form there.
 
