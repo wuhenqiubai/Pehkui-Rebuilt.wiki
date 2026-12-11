@@ -17,11 +17,14 @@ All numbers below were read from the branches themselves (`gradle.properties`, `
 | `26.4` | 26.4 | 3.9.2 | Fabric + NeoForge | 0.169.3+26.4 | 26.4.0.4-beta | yes (provisional) |
 | `future/26.4.x` | 26.4.1 | 3.9.1 | Fabric + NeoForge | 0.169.3+26.4.1 | 26.4.0.0-beta | yes (provisional) |
 | `fabric/1.21.4` | 1.21.4 | 3.8.5 | Fabric only | 0.119.4+1.21.4 | - | yes |
-| `neoforge/1.21.4` | 1.21.4 | 3.8.5 | NeoForge only | - | 21.10.64 | yes |
-| `fabric/1.21.5` | 1.21.5 | 3.8.4 | Fabric only | 0.126.1+1.21.5 | - | no |
-| `fabric/1.21.8` | 1.21.8 | 3.8.4 | Fabric only | 0.133.4+1.21.8 | - | no |
-| `fabric/1.21.9` | 1.21.9 | 3.8.4 | Fabric only | 0.134.0+1.21.9 | - | no |
+| `neoforge/1.21.4` | 1.21.4 | 3.8.5 | NeoForge only | - | 21.4.157 | yes |
+| `fabric/1.21.5` | 1.21.5 | 3.8.4 | Fabric only | 0.128.2+1.21.5 | - | no |
+| `fabric/1.21.8` | 1.21.8 | 3.8.4 | Fabric only | 0.136.1+1.21.8 | - | no |
+| `fabric/1.21.9` | 1.21.9 | 3.8.4 | Fabric only | 0.134.1+1.21.9 | - | no |
 | `fabric/1.21.10` | 1.21.10 | 3.8.4 | Fabric only | 0.138.4+1.21.10 | - | no |
+| `neoforge/1.21.5` | 1.21.5 | 3.8.4 | NeoForge only | - | 21.5.98 | no |
+| `neoforge/1.21.8` | 1.21.8 | 3.8.4 | NeoForge only | - | 21.8.54 | no |
+| `neoforge/1.21.9` | 1.21.9 | 3.8.4 | NeoForge only | - | 21.9.16-beta | no |
 | `neoforge/1.21.10` | 1.21.10 | 3.8.4 | NeoForge only | - | 21.10.64 | no |
 
 Rows marked *provisional* come from the branch files but have not been re-verified in game (26.4 sources not generated yet).
