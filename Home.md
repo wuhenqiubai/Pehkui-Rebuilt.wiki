@@ -24,7 +24,7 @@ The public API (`virtuoel.pehkui.api`) stays compatible with upstream, and the m
 | 1.21.1 | `1.21.1` | Fabric + NeoForge | 3.9.2 |
 | 1.21.10 / 1.21.4 | `fabric/*`, `neoforge/*` | one loader per branch | 3.8.4 / 3.8.5 |
 
-> Datapack scale rules are **not** available on the single-loader `fabric/1.21.x` / `neoforge/1.21.x` branches. See [Version Differences](Version-Differences).
+> Datapack scale rules exist on mod **3.8.5+**: the multi-platform branches plus `fabric/1.21.4` / `neoforge/1.21.4`. Branches on 3.8.4 (1.21.5 through 1.21.10) do not load rule files. See [Version Differences](Version-Differences).
 
 ## Links
 

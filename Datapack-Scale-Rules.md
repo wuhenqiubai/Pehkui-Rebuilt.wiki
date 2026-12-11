@@ -1,6 +1,16 @@
 # Pehkui Datapack Scale Rules
 
-> This page mirrors `DATAPACK-SCALE-RULES.md` from the repository. The feature is available on the multi-platform branches (1.21.1 and newer); see [Version Differences](Version-Differences).
+> This page mirrors `DATAPACK-SCALE-RULES.md` from the repository. It applies to mod **3.8.5 and newer**: the multi-platform branches (1.21.1, 1.21.11, 26.x) and `fabric/1.21.4` / `neoforge/1.21.4`. Branches pinned to 3.8.4 (1.21.5 / 1.21.8 / 1.21.9 / 1.21.10) do not load rule files. See [Version Differences](Version-Differences).
+>
+> **Data pack format** (read from each version's `version.json`, cross-checked against [Minecraft Wiki - Pack format](https://minecraft.wiki/w/Pack_format)):
+>
+> | Minecraft | Data pack format |
+> | --- | --- |
+> | 1.21.1 | 48 |
+> | 1.21.11 | 94.1 |
+> | 26.1 - 26.1.2 | 101.1 |
+> | 26.2 | 107.1 |
+> | 26.3 | 121.0 |
 
 Pehkui Rebuilt lets **datapacks** define scale rules: entities matching a set of conditions get their scale types set to configured values automatically. This is useful for servers and modpacks that want to resize certain mobs without writing code.
 
