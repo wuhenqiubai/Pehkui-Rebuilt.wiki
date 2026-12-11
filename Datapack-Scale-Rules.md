@@ -198,7 +198,7 @@ A fixed set of optional fields. **The entity type field is `type`** on every one
 | `effects`, `nbt`, `flags`, `equipment`, `slots`, `periodic_tick`, `vehicle`, `passenger`, `targeted_entity` | same meaning as the vanilla predicate |
 | `type_specific/<kind>` | `player`, `lightning`, `fishing_hook`, `cube_mob`, `raider`, `sheep` |
 
-`entity_tags`, `components` and `predicates` do **not** exist on these versions.
+`entity_tags`, `components` and `predicates` do **not** exist on these versions. Vanilla data writes these keys unprefixed, e.g. `"type": "minecraft:piglin"` and `"type_specific": { "type": "minecraft:fishing_hook" }`.
 
 ### 26.2+ (dispatched map form)
 
@@ -212,7 +212,7 @@ A fixed set of optional fields. **The entity type field is `type`** on every one
 | `components` / `predicates` | exact / partial item data components |
 | `type_specific/<kind>` | `player`, `lightning`, `fishing_hook`, `cube_mob`, `raider`, `sheep` |
 
-Keys may be written with or without the `minecraft:` namespace (`entity_type` and `minecraft:entity_type` are the same).
+Keys may be written with or without the `minecraft:` namespace (`entity_type` and `minecraft:entity_type` are the same). Vanilla data always uses the prefixed form, e.g. `"minecraft:entity_type": "#minecraft:skeletons"` and `"minecraft:type_specific/player": {...}`.
 
 **Common trap:** writing `entity_type` on 1.21.x or 26.1 does not raise an error - Minecraft ignores the unknown field, so the rule silently matches **every** entity. Check the key against your Minecraft version.
 
