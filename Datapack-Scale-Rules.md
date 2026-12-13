@@ -302,6 +302,7 @@ Fabric conditions commonly used:
 | `pehkui:model_width` / `pehkui:model_height`                                         | Rendered model size                              |
 | `pehkui:interaction_box_width` / `pehkui:interaction_box_height`                     | Interaction box                                  |
 | `pehkui:motion`                                                                      | Movement speed                                   |
+| `pehkui:walking_speed` | Ground walking / running speed; does not affect flying or swimming |
 | `pehkui:reach` / `pehkui:block_reach` / `pehkui:entity_reach`                        | Interaction distance                             |
 | `pehkui:attack` / `pehkui:defense` / `pehkui:health`                                 | Combat stats                                     |
 | `pehkui:jump_height` / `pehkui:step_height` / `pehkui:view_bobbing`                  | Movement feel                                    |
