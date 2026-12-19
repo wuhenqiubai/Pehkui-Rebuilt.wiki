@@ -303,6 +303,11 @@ Fabric conditions commonly used:
 | `pehkui:interaction_box_width` / `pehkui:interaction_box_height`                     | Interaction box                                  |
 | `pehkui:motion`                                                                      | Movement speed                                   |
 | `pehkui:walking_speed` | Ground walking / running speed; does not affect flying or swimming |
+| `pehkui:swimming_speed` | Water swimming speed; does not affect walking or flying |
+| `pehkui:pickup_range` | Horizontal item / XP orb pickup range |
+| `pehkui:knockback_resistance` | Knockback received; scale 2 halves it, 0.5 doubles it |
+| `pehkui:hunger_drain` | Food exhaustion gain speed (all sources) |
+| `pehkui:armor` | Armor value (armor bar and damage reduction); capped at 100 — see [below](#pehkuiarmor-explained) |
 | `pehkui:reach` / `pehkui:block_reach` / `pehkui:entity_reach`                        | Interaction distance                             |
 | `pehkui:attack` / `pehkui:defense` / `pehkui:health`                                 | Combat stats                                     |
 | `pehkui:jump_height` / `pehkui:step_height` / `pehkui:view_bobbing`                  | Movement feel                                    |
@@ -341,6 +346,21 @@ holds. See [Stacking](#multiple-rules-stack) for how overlapping rules combine.
 > **`base` also folds in the vanilla `minecraft:scale` attribute.** Pehkui adds a `pehkui:vanilla_scale`
 > modifier to `base`, so an entity already resized through the attribute shows up here too. That fold-in
 > is what the `applyVanillaScale` / `vanillaScaleSyncBack` config keys control.
+
+### `pehkui:armor` explained
+
+`armor` multiplies the entity's armor points — the value shown on the armor bar and used to reduce incoming
+damage. It does not affect armor toughness. If the entity has no armor, this scale has no effect
+(`0 × scale = 0`).
+
+The scaled armor value is **capped at 100**. Armor above 100 cannot reduce damage any further anyway,
+because Minecraft already caps armor's damage reduction at the equivalent of 100 armor points (80%
+reduction). On top of that, Minecraft 26.4 changed how armor reduction is calculated, and armor above 100
+now crashes the game (older versions did not crash, but values above 100 had no extra benefit). For example,
+full 20 armor with scale `2` gives 40 armor, scale `5` gives 100, and scale `10` still gives 100.
+
+This scale type does not change vanilla armor attribute limits, so it does not conflict with mods that
+extend those limits, such as AttributeFix.
 
 ## Behavior
 
