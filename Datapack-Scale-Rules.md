@@ -293,6 +293,22 @@ Fabric conditions commonly used:
 
 `scales` keys are Pehkui scale type ids. Built-in types (all under the `pehkui:` namespace):
 
+### Pehkui Rebuilt additions
+
+These scale types are added by Pehkui Rebuilt and do not exist in upstream Pehkui:
+
+| Scale type | What it scales |
+|--------------------------------------------------------------------------------------|--------------------------------------------------|
+| `pehkui:walking_speed` | Ground walking / running speed; does not affect flying or swimming |
+| `pehkui:swimming_speed` | Water swimming speed; does not affect lava swimming, walking or flying |
+| `pehkui:lava_swimming_speed` | Lava swimming speed; does not affect water swimming, walking or flying |
+| `pehkui:pickup_range` | Horizontal item / XP orb pickup range |
+| `pehkui:knockback_resistance` | Knockback received; scale 2 halves it, 0.5 doubles it |
+| `pehkui:hunger_drain` | Food exhaustion gain speed (all sources) |
+| `pehkui:armor` | Armor value (armor bar and damage reduction); capped at 100 — see [below](#pehkuiarmor-explained) |
+
+### Upstream Pehkui types
+
 | Scale type                                                                           | What it scales                                   |
 |--------------------------------------------------------------------------------------|--------------------------------------------------|
 | `pehkui:base`                                                                        | **Root scale** — most other types derive from it |
@@ -302,12 +318,6 @@ Fabric conditions commonly used:
 | `pehkui:model_width` / `pehkui:model_height`                                         | Rendered model size                              |
 | `pehkui:interaction_box_width` / `pehkui:interaction_box_height`                     | Interaction box                                  |
 | `pehkui:motion`                                                                      | Movement speed                                   |
-| `pehkui:walking_speed` | Ground walking / running speed; does not affect flying or swimming |
-| `pehkui:swimming_speed` | Water swimming speed; does not affect walking or flying |
-| `pehkui:pickup_range` | Horizontal item / XP orb pickup range |
-| `pehkui:knockback_resistance` | Knockback received; scale 2 halves it, 0.5 doubles it |
-| `pehkui:hunger_drain` | Food exhaustion gain speed (all sources) |
-| `pehkui:armor` | Armor value (armor bar and damage reduction); capped at 100 — see [below](#pehkuiarmor-explained) |
 | `pehkui:reach` / `pehkui:block_reach` / `pehkui:entity_reach`                        | Interaction distance                             |
 | `pehkui:attack` / `pehkui:defense` / `pehkui:health`                                 | Combat stats                                     |
 | `pehkui:jump_height` / `pehkui:step_height` / `pehkui:view_bobbing`                  | Movement feel                                    |
