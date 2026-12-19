@@ -295,7 +295,8 @@ Fabric conditions commonly used:
 
 ### Pehkui Rebuilt additions
 
-These scale types are added by Pehkui Rebuilt and do not exist in upstream Pehkui:
+These scale types are added by Pehkui Rebuilt and do not exist in upstream Pehkui. They are only
+available in Pehkui Rebuilt **3.10.0 and later** — older mod versions do not recognise these ids:
 
 | Scale type | What it scales |
 |--------------------------------------------------------------------------------------|--------------------------------------------------|
@@ -443,7 +444,7 @@ Rules not applying? Work through this checklist:
    - a `modifiers` entry names an unregistered modifier.
 6. **Nothing survived parsing** — if `scales` and `modifiers` both end up empty (including an explicitly empty `"scales": {}`), the rule is rejected.
 6. **Targeting players** — rules only affect players if `scaleRulesAffectPlayers` is `true`.
-7. **Blocked by `fabric:load_conditions` / `neoforge:conditions`** — a required mod is not installed, or the key is the one the running loader does not read (see [the two keys](#neoforgeconditions)); the rule is skipped.
+7. **Blocked by `fabric:load_conditions` / `neoforge:conditions`** — a required mod is not installed, or the key is the one the running loader does not read (see [Load conditions](#load-conditions-both-loaders)); the rule is skipped.
 
 **Logs**: on the server, open `latest.log` and search for **`pehkui`**. Skipped/rejected rules are logged with the **file name** and a reason, e.g.:
 
