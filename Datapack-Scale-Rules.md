@@ -295,18 +295,33 @@ Fabric conditions commonly used:
 
 ### Pehkui Rebuilt additions
 
-These scale types are added by Pehkui Rebuilt and do not exist in upstream Pehkui. They are only
-available in Pehkui Rebuilt **3.10.0 and later** — older mod versions do not recognise these ids:
+These scale types are added by Pehkui Rebuilt and do not exist in upstream Pehkui. The first seven are
+available in Pehkui Rebuilt **3.10.0 and later**; the remaining types were added in **3.11.0** — older mod
+versions do not recognise these ids:
 
-| Scale type | What it scales |
-|--------------------------------------------------------------------------------------|--------------------------------------------------|
-| `pehkui:walking_speed` | Ground walking / running speed; does not affect flying or swimming |
-| `pehkui:swimming_speed` | Water swimming speed; does not affect lava swimming, walking or flying |
-| `pehkui:lava_swimming_speed` | Lava swimming speed; does not affect water swimming, walking or flying |
-| `pehkui:pickup_range` | Horizontal item / XP orb pickup range |
-| `pehkui:knockback_resistance` | Knockback received; scale 2 halves it, 0.5 doubles it |
-| `pehkui:hunger_drain` | Food exhaustion gain speed (all sources) |
-| `pehkui:armor` | Armor value (armor bar and damage reduction); capped at 100 — see [below](#pehkuiarmor-explained) |
+| Scale type                    | What it scales                                                                                                                                     |
+|-------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `pehkui:walking_speed`        | Ground walking / running speed and mid-air (jumping / falling) movement control; does not affect water/lava swimming, climbing, or creative flight |
+| `pehkui:swimming_speed`       | Water swimming speed; does not affect lava swimming, walking or flying                                                                             |
+| `pehkui:lava_swimming_speed`  | Lava swimming speed; does not affect water swimming, walking or flying                                                                             |
+| `pehkui:pickup_range`         | Horizontal item / XP orb pickup range                                                                                                              |
+| `pehkui:knockback_resistance` | Knockback received; scale 2 halves it, 0.5 doubles it                                                                                              |
+| `pehkui:hunger_drain`         | Food exhaustion gain speed (all sources)                                                                                                           |
+| `pehkui:armor`                | Armor value (armor bar and damage reduction); capped at 100 — see [below](#pehkuiarmor-explained)                                                  |
+| `pehkui:water_visibility`     | Underwater fog visibility distance multiplier; 1.0 = vanilla (fog end 96)                                                                          |
+| `pehkui:lava_visibility`      | Lava fog visibility distance multiplier; scales lava fog start/end                                                                                 |
+| `pehkui:sneaking_eye_height`  | Extra multiplier on eye height while sneaking (`CROUCHING` pose); independent of `eye_height`                                                      |
+
+Example datapack rule:
+
+```json
+{
+	"scales": {
+		"pehkui:water_visibility": 1.5,
+		"pehkui:sneaking_eye_height": 0.8
+	}
+}
+```
 
 ### Upstream Pehkui types
 
